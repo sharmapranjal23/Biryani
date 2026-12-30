@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  --bg-pitch: #050505;
+  --bg-charcoal: #0d0d0d;
+  --text-cream: #f5efe6;
+  --text-stone: #8a857d;
+  --text-dim: #2e2c29;
+  --accent-gold: #d4a359;
+  --border-hairline: rgba(245, 239, 230, 0.12);
+}
+
+@theme inline {
+  --color-pitch: #050505;
+  --color-charcoal: #0d0d0d;
+  --color-cream: #f5efe6;
+  --color-stone: #8a857d;
+  --color-dim: #2e2c29;
+  --color-gold: #d4a359;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #050505;
+  color: #f5efe6;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #050505;
+  color: #f5efe6;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(212, 163, 89, 0.28);
+  color: #f5efe6;
+}
+
+/* Custom hairline utility */
+.hairline-border {
+  border-color: rgba(245, 239, 230, 0.12);
+}
+
+.hairline-top {
+  border-top: 1px solid rgba(245, 239, 230, 0.12);
+}
+
+.hairline-bottom {
+  border-bottom: 1px solid rgba(245, 239, 230, 0.12);
+}
+
+/* Preloader steam animation */
+@keyframes steamRise {
+  0% {
+    transform: translateY(6px) scaleX(0.95);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-14px) scaleX(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-steam-1 {
+  animation: steamRise 2.6s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise 2.6s ease-in-out 0.85s infinite;
+}
+
+.animate-steam-3 {
+  animation: steamRise 2.6s ease-in-out 1.65s infinite;
+}
+
+/* Subtle floating spice particle motion */
+@keyframes floatParticle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatParticle 6s ease-in-out infinite;
+}
+
+/* Subtle ambient vignette for studio images */
+.studio-vignette {
+  mask-image: radial-gradient(circle at center, black 54%, transparent 94%);
+  -webkit-mask-image: radial-gradient(circle at center, black 54%, transparent 94%);
+}
+
+/* Masked text cutout */
+.masked-biryani-text {
+  background-size: cover;
+  background-position: center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbars cleanly while keeping scroll functional */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 163, 89, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 89, 0.65);
+}
